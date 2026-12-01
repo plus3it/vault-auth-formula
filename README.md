@@ -1,4 +1,4 @@
-# vault-formula
+# vault-auth-formula
 
 This project uses a [SaltStack](http://saltstack.com/community/) [formula](https://docs.saltstack.com/en/latest/topics/development/conventions/formulas.html) to automatically authenticate the EC2 instance to an existing [Hashicorp Vault](https://www.hashicorp.com/products/vault) cluster.
 
@@ -14,7 +14,7 @@ vault:
   lookup:
     url: https://vault.zyx.net
     role: vault-client-auth-iam
-    auth_type: iam or ec2
+    auth_type: iam  # or ec2
     mount_point: 'aws'
-    
+
 ```
