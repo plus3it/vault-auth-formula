@@ -115,7 +115,7 @@ def load_aws_ec2_nonce_from_disk(
         )
         nonce = None
 
-    log.debug("Nonce loaded: %s" % nonce)
+    log.debug("Nonce loaded: %s" % (nonce is not None))
     return nonce
 
 
@@ -137,7 +137,7 @@ def write_aws_ec2_nonce_to_disk(
     token_nonce_path = os.path.expanduser(
         os.path.join(token_root_path, token_nonce_file_name)
     )
-    log.debug('Writing nonce "%s" to file "%s".', token_meta_nonce, token_nonce_path)
+    log.debug('Writing nonce to file "%s".', token_nonce_path)
     write_value_to_disk(token_meta_nonce, token_nonce_path)
 
 
@@ -154,7 +154,7 @@ def write_client_token_to_disk(
         token_path {str} -- The full filesystem path to a file containing the client token. (default: {TOKEN_PATH})
     """
     token_path = os.path.expanduser(os.path.join(token_root_path, token_file_name))
-    log.debug('Writing "{0}" to file "{1}".'.format(client_token, token_path))
+    log.debug('Writing client token to file "{0}".'.format(token_path))
     write_value_to_disk(client_token, token_path)
 
 
