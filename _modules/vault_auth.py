@@ -94,6 +94,7 @@ def authenticate(
 
     auth_resp = funcs[auth_type]["login"](**combined_args)
 
+    token_meta_nonce = None
     if store_nonce and "metadata" in auth_resp.get("auth", dict()):
         token_meta_nonce = auth_resp["auth"]["metadata"].get("nonce")
     if token_meta_nonce is not None:
